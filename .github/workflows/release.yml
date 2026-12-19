@@ -71,7 +71,27 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "MochiBar v__VERSION__"
-          releaseBody: "See the assets below to download and install MochiBar for your platform."
-          releaseDraft: true
+          releaseBody: |
+            ## MochiBar v__VERSION__
+
+            A cozy, local-first AI overlay for your desktop — a tiny glassy pill, a hand-drawn cat-fox mascot, natural-language notes, and gentle native reminders.
+
+            ### Download
+
+            - **Windows 10/11:** `MochiBar___VERSION___x64-setup.exe` (NSIS installer, recommended) or the `.msi` package
+            - **macOS:** `.dmg`
+            - **Linux:** `.AppImage` or `.deb`
+
+            > The installers are not code-signed yet. On Windows, if SmartScreen shows a warning, choose **More info → Run anyway**.
+
+            ### First run
+
+            1. Install and launch MochiBar. Look for the tray icon and the pill at the top-center of your screen (`Alt + Space` toggles it).
+            2. Right-click or click the tray icon → **Open Dashboard**.
+            3. Go to **Settings → AI assistant**, pick a provider (Ollama for local/free, or bring your own OpenAI / Gemini / Anthropic / OpenRouter key) and click **Test connection**.
+            4. Try typing *“Remind me to call Mom tomorrow at 6 PM”* in the pill while the dashboard is closed.
+
+            Notes stay on your device in local SQLite; API keys live in your OS keyring.
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
