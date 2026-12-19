@@ -18,7 +18,8 @@ MochiBar is a Tauri v2 desktop app with a React 19 / TypeScript / Tailwind v4 fr
 - `src/components/dashboard/DashboardApp.tsx` — sidebar navigation, backend fetches, Tauri event subscriptions, toasts, editor dialog state.
 - `src/components/dashboard/NoteEditorDialog.tsx` — 12-hour dropdowns with blank-by-default rule (all blank → `null`; partial → validation error).
 - `src/components/dashboard/SettingsPage.tsx` — BYOK provider presets, key management, reminder windows, pill/startup, voice engine.
-- `src/lib/tauri.ts` — typed wrappers for every Rust command and event. `EVENTS` names must match Rust constants.
+- `src/lib/tauri.ts` — typed wrappers for every Rust command and event. `EVENTS` names must match Rust constants. Outside Tauri it routes to the browser-only demo backend.
+- `src/lib/preview.ts` — browser-only preview backend (localStorage notes/settings + tiny English reminder parser). Used by `tauri.ts` only when `!isTauri()`; never runs in the desktop build. Preview screenshots live in `docs/screenshots/` and are referenced from the README.
 - `src/lib/constants.ts` — `PILL`, provider presets, default settings, relationships/options. Defaults mirror `src-tauri/src/db.rs`.
 - `src-tauri/src/lib.rs` — commands, tray, `Alt + Space` global shortcut, pill anchoring, autostart sync, conditional updater, scheduler spawn.
 - `src-tauri/src/db.rs` — WAL SQLite open/migrate/CRUD/settings validation + tests.

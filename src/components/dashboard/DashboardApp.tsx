@@ -18,7 +18,7 @@ import { SettingsPage } from "@/components/dashboard/SettingsPage";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_SETTINGS } from "@/lib/constants";
 import type { NoteInput } from "@/lib/schemas";
-import { EVENTS, api, isTauri, onEvent } from "@/lib/tauri";
+import { EVENTS, api, onEvent } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 import type { Note, NoteStatus, SettingsMap } from "@/types/notes";
 
@@ -126,10 +126,6 @@ export function DashboardApp() {
   }, []);
 
   useEffect(() => {
-    if (!isTauri()) {
-      setNotesLoading(false);
-      return;
-    }
     void Promise.all([refreshNotes(), refreshSettings(), refreshKeys()]);
     const offs = [
       onEvent(EVENTS.NOTES_CHANGED, () => {

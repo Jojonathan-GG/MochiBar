@@ -8,6 +8,46 @@ Built with **Tauri v2 (Rust) + React 19 + TypeScript + Vite + Tailwind CSS v4 + 
 
 ---
 
+## Preview
+
+![MochiBar dashboard — Notes](./docs/screenshots/dashboard-notes.webp)
+
+<p align="center"><sub><b>Notes</b> — search, status filters, and every gently scheduled note in one calm place.</sub></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="./docs/screenshots/dashboard-calendar.webp" alt="MochiBar Calendar with month grid and selected-day panel" /></td>
+    <td width="50%"><img src="./docs/screenshots/dashboard-settings.webp" alt="MochiBar Settings with BYOK AI provider and reminder windows" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Calendar</b> — month grid, status dots, and a selected-day panel.</sub></td>
+    <td align="center"><sub><b>Settings</b> — bring your own key, reminder windows, pill, and voice.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="./docs/screenshots/pill-saved.webp" alt="MochiBar pill saving a note with a 12-hour time label" width="760" />
+</p>
+<p align="center"><sub><b>The pill</b> — ask in plain English (or press the mic) and Mochi saves a scheduled note with a strict 12-hour label.</sub></p>
+
+<table>
+  <tr>
+    <td width="58%"><img src="./docs/screenshots/note-editor.webp" alt="MochiBar note editor with hour, minute, and AM/PM dropdowns" /></td>
+    <td width="42%">
+      <img src="./docs/screenshots/pill-idle.webp" alt="MochiBar idle pill capsule" />
+      <img src="./docs/screenshots/pill-hint.webp" alt="MochiBar pill showing a hint bubble" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Note editor</b> — blank-by-default Hour / Minute / AM-PM dropdowns, stored as 24-hour time.</sub></td>
+    <td align="center"><sub><b>Idle &amp; hints</b> — a quiet capsule that expands when you need it.</sub></td>
+  </tr>
+</table>
+
+> Screenshots are real captures of the browser preview running with built-in demo data (see [Browser preview](#browser-preview-no-rust-needed)). They are not mockups.
+
+---
+
 ## Features
 
 - **Ultra-compact frosted pill overlay** — always-on-top, transparent, frameless, anchored 6 px from the top-center of the primary monitor.
@@ -65,6 +105,20 @@ npm run tauri dev
 
 On first launch the pill appears at the top-center of the screen (unless *Show pill on boot* is off). Open the dashboard from the **system tray → Open Dashboard**. On some systems the OS may ask for notification and microphone permissions the first time each is used.
 
+### Browser preview (no Rust needed)
+
+Want to see the interface before compiling the desktop app?
+
+```bash
+npm run dev
+# Dashboard with demo notes, calendar & settings:
+#   http://localhost:1420
+# Pill overlay preview:
+#   http://localhost:1420/?window=pill
+```
+
+In a plain browser tab, `src/lib/tauri.ts` routes commands to `src/lib/preview.ts` instead of Rust: notes, settings, and a tiny English reminder parser are kept in `localStorage` so you can click around, add notes, and try commands like *“Remind me to call Mom tomorrow at 6 PM”*. The Tauri desktop build always uses the real Rust backend, SQLite, OS keyring, and your configured AI provider.
+
 ### Build
 
 ```bash
@@ -84,7 +138,7 @@ npm run tauri dev -- --features whisper-local
 
 ```bash
 npm run typecheck    # TypeScript, strict
-npm test             # Vitest pure-module tests (37 tests)
+npm test             # Vitest pure-module tests (45 tests)
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
@@ -143,6 +197,7 @@ If the AI replies without calling the tool, Mochi just shows the reply in the bu
 .
 ├── MOCHIBAR_PRODUCTION_BLUEPRINT.md   # Original spec (kept for reference)
 ├── AGENTS.md / OPENCODE.md            # Contributor & coding-agent guidance
+├── docs/screenshots/                  # README preview captures (WebP, browser preview)
 ├── public/favicon.svg
 ├── scripts/make_placeholder_icon.py   # Generates the placeholder app icon (Pillow)
 ├── src/                               # React 19 + TypeScript frontend
@@ -166,7 +221,8 @@ If the AI replies without calling the tool, Mochi just shows the reply in the bu
 │   │   ├── time.ts / calendar.ts       # Pure date/time & month-grid helpers
 │   │   ├── notes.ts                   # Sorting, grouping, filtering helpers
 │   │   ├── schemas.ts                 # Zod note schema + AI tool argument schema
-│   │   └── tauri.ts                   # Typed invoke/event wrappers (safe outside Tauri)
+│   │   ├── preview.ts                 # Browser-only demo backend (localStorage + tiny parser)
+│   │   └── tauri.ts                   # Typed invoke/event wrappers (routes to preview.ts outside Tauri)
 │   └── types/                         # Shared TS types + Web Speech ambient types
 └── src-tauri/                         # Rust backend
     ├── Cargo.toml / build.rs

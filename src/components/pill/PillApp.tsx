@@ -388,7 +388,6 @@ export function PillApp() {
   // -------------------------------------------------------------------------
 
   const loadSettings = useCallback(async () => {
-    if (!isTauri()) return;
     try {
       const fetched = await api.getSettings();
       const merged = { ...DEFAULT_SETTINGS, ...fetched };
@@ -565,7 +564,7 @@ export function PillApp() {
 
   return (
     <div
-      className="relative mx-auto select-none overflow-hidden bg-transparent"
+      className="relative mx-auto select-none bg-transparent"
       style={{ width: size.width, height: size.height }}
     >
       {!expanded ? (

@@ -26,7 +26,6 @@ import {
 } from "@/lib/notes";
 import {
   formatDueLabel,
-  formatRelativeDueDate,
   isNoteOverdue,
   todayISO,
 } from "@/lib/time";
@@ -280,10 +279,6 @@ export function NotesPage({
                         <span className="inline-flex items-center gap-1.5">
                           <Clock className="size-3.5 text-terracotta-500" />
                           {formatDueLabel(note.due_date, note.due_time, today)}
-                        </span>
-                        <span className="text-cream-400">·</span>
-                        <span className="text-cocoa-400">
-                          {formatRelativeDueDate(note.due_date, today)}
                         </span>
                       </div>
                       <p className="line-clamp-2 text-sm leading-relaxed text-cocoa-600 whitespace-pre-line">
