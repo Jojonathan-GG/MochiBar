@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  /* Warm storybook palette: cream, cocoa, terracotta, sage, peach */
+  --color-cream-50: #fffaf4;
+  --color-cream-100: #fbf2e7;
+  --color-cream-200: #f5e7d6;
+  --color-cream-300: #ebd5bd;
+  --color-cream-400: #ddbe9f;
+
+  --color-cocoa-300: #c4b3a4;
+  --color-cocoa-400: #a8927f;
+  --color-cocoa-500: #8a7260;
+  --color-cocoa-600: #6f5949;
+  --color-cocoa-700: #584537;
+  --color-cocoa-800: #433329;
+  --color-cocoa-900: #2f231c;
+
+  --color-terracotta-50: #fdf4ef;
+  --color-terracotta-100: #fae4da;
+  --color-terracotta-200: #f3c8b6;
+  --color-terracotta-300: #e8a58b;
+  --color-terracotta-400: #d98668;
+  --color-terracotta-500: #c56d50;
+  --color-terracotta-600: #a7543b;
+  --color-terracotta-700: #86412e;
+
+  --color-sage-50: #f4f8f1;
+  --color-sage-100: #e9f0e4;
+  --color-sage-200: #d3e0cb;
+  --color-sage-300: #b3c9a8;
+  --color-sage-400: #90ad85;
+  --color-sage-500: #74926a;
+  --color-sage-600: #5d7855;
+  --color-sage-700: #4a6044;
+
+  --color-peach-100: #ffe9d7;
+  --color-peach-200: #ffd6b7;
+  --color-butter-100: #fff3d6;
+
+  --radius-4xl: 2rem;
+}
+
+@keyframes pill-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 134, 104, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(217, 134, 104, 0);
+  }
+}
+
+@keyframes idle-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px rgba(18, 10, 6, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 8px 26px rgba(229, 155, 120, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+}
+
+@keyframes soft-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--color-cocoa-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--color-peach-200);
+    color: var(--color-cocoa-900);
+  }
+}
+
+@layer components {
+  /* Frosted glass surface shared by the idle pill, active bar, and bubble. */
+  .glass-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(58, 44, 36, 0.66) 0%,
+      rgba(38, 28, 23, 0.78) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+      0 10px 28px rgba(18, 10, 6, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: #fff7ec;
+  }
+
+  .glass-idle {
+    animation: idle-glow 4.5s ease-in-out infinite;
+  }
+
+  .pill-listening {
+    animation: pill-pulse 1.35s ease-in-out infinite;
+  }
+
+  .soft-pop {
+    animation: soft-pop 0.22s ease-out both;
+  }
+
+  .dashboard-surface {
+    background:
+      radial-gradient(1100px 560px at 10% -8%, rgba(255, 214, 183, 0.6), transparent 62%),
+      radial-gradient(900px 520px at 100% 0%, rgba(211, 224, 203, 0.62), transparent 58%),
+      linear-gradient(180deg, #fcf5ec 0%, #f7ecdf 100%);
+  }
+
+  .soft-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(138, 114, 96, 0.35) transparent;
+  }
+
+  .soft-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .soft-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgba(138, 114, 96, 0.32);
+  }
+
+  .soft-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

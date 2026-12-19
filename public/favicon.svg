@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8a58b"/>
+      <stop offset="1" stop-color="#a7543b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M17 27 L14 11 L28 19 Z" fill="#f8d9b9"/>
+  <path d="M47 27 L50 11 L36 19 Z" fill="#f8d9b9"/>
+  <path d="M33 15 C 18 17 17 34 18 39 L46 39 C 47 34 46 17 33 15 Z" fill="#89a583"/>
+  <rect x="15" y="34" width="34" height="7" rx="3.5" fill="#6c8a67"/>
+  <ellipse cx="32" cy="39" rx="20" ry="16" fill="#f9dfc3"/>
+  <circle cx="33" cy="14" r="3.5" fill="#fff2e0"/>
+  <ellipse cx="25" cy="40" rx="2.4" ry="3" fill="#3b2a22"/>
+  <ellipse cx="39" cy="40" rx="2.4" ry="3" fill="#3b2a22"/>
+  <circle cx="25.8" cy="39" r="0.9" fill="#fffdf8"/>
+  <circle cx="39.8" cy="39" r="0.9" fill="#fffdf8"/>
+  <ellipse cx="32" cy="44" rx="1.5" ry="1.1" fill="#7a4b3a"/>
+  <path d="M29 46.5 Q30.5 48.4 32 46.5 Q33.5 48.4 35 46.5" stroke="#7a4b3a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <rect x="22" y="51" width="20" height="6" rx="3" fill="#d9836a"/>
+</svg>

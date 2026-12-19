@@ -1,0 +1,6 @@
+# MinGW GNU ld has a 16-bit export ordinal limit. Rust test binaries built with the
+# windows-gnu toolchain can otherwise fail to link with "export ordinal too large".
+# Excluding auto-exported symbols keeps GNU-linker builds working; MSVC builds and
+# normal app links are unaffected.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-Wl,--exclude-all-symbols"]

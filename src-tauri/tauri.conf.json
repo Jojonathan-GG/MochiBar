@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MochiBar",
+  "version": "0.1.0",
+  "identifier": "com.mochibar.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "pill",
+        "title": "MochiBar",
+        "url": "index.html",
+        "width": 190,
+        "height": 22,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": false,
+        "fullscreen": false
+      },
+      {
+        "label": "dashboard",
+        "title": "MochiBar Dashboard",
+        "url": "index.html",
+        "width": 1140,
+        "height": 780,
+        "minWidth": 940,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "A cozy, local-first AI overlay for notes and gentle reminders.",
+    "longDescription": "MochiBar is a lightweight desktop AI overlay: a tiny glassy pill at the top-center of your screen with a chibi cat-fox mascot, natural-language notes with optional AM/PM scheduling, and a dual-layer native notification engine.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {}
+}
